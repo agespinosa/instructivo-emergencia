@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructivo para Evaluadores de DDJJ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            line-height: 1.5;
+            color: #1e1e1e;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 50px 60px;
+        }
+        h1 {
+            font-size: 28px;
+            color: #1a4d2a;
+            border-bottom: 3px solid #1a4d2a;
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitulo {
+            text-align: center;
+            font-size: 16px;
+            color: #4a6b3f;
+            margin-bottom: 35px;
+            font-style: italic;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+        }
+        h2 {
+            font-size: 22px;
+            color: #1a4d2a;
+            background-color: #e8f0e5;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 30px 0 20px 0;
+            border-left: 5px solid #1a4d2a;
+        }
+        h3 {
+            font-size: 18px;
+            color: #2c5e2c;
+            margin: 20px 0 12px 0;
+            padding-left: 12px;
+            border-left: 3px solid #2c5e2c;
+        }
+        h4 {
+            font-size: 16px;
+            color: #3a6b3a;
+            margin: 15px 0 8px 0;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #e8f0e5;
+            font-weight: 700;
+            color: #1a4d2a;
+        }
+        ul, ol {
+            margin: 10px 0 15px 30px;
+        }
+        li {
+            margin: 6px 0;
+        }
+        .cita {
+            background-color: #f9f9e6;
+            border-left: 5px solid #d4b83a;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #2d2d2d;
+            border-radius: 0 8px 8px 0;
+        }
+        .advertencia {
+            background-color: #fff3e0;
+            border-left: 5px solid #e67e22;
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .rojo {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .verde {
+            color: #1a4d2a;
+            font-weight: bold;
+        }
+        .checklist {
+            background-color: #eafaf1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .checklist ul {
+            list-style: none; /* quita la viñeta por defecto */
+            padding-left: 12px; /* mantiene sangría para legibilidad */
+            margin: 0;
+        }
+        .checklist li {
+            margin: 6px 0;
+        }
+         /* Estilos para imagen de referencia (responsiva y centrada) */
+        .imagen {
+            text-align: center;
+            margin: 12px 0 20px 0;
+        }
+        .imagen img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+        .imagen figcaption {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+        }
+        hr {
+            margin: 30px 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #ccc, transparent);
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 25px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+        .badge {
+            background-color: #c0392b;
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Pantalla simple de acceso por clave */
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #e8f0e5, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+        }
+        .login-card {
+            width: min(420px, 90%);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+            padding: 32px;
+            text-align: center;
+            border-top: 5px solid #1a4d2a;
+        }
+        .login-card h2 {
+            margin: 0 0 10px 0;
+            color: #1a4d2a;
+            background: none;
+            border-left: none;
+            padding: 0;
+        }
+        .login-card p { margin-bottom: 18px; color: #555; }
+        .login-card input {
+            width: 100%; padding: 12px; border: 1px solid #bbb;
+            border-radius: 8px; margin-bottom: 12px; font-size: 16px;
+        }
+        .login-card button {
+            width: 100%; padding: 12px; background: #1a4d2a; color: #fff;
+            border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;
+        }
+        .login-card button:hover { background: #12391f; }
+        #loginError { display: none; color: #c0392b; margin-top: 12px; font-weight: 600; }
+        body.bloqueado .container { display: none; }
+
+    </style>
+</head>
+<body class="bloqueado">
+<div id="loginOverlay">
+    <div class="login-card">
+        <h2>Acceso restringido</h2>
+        <p>Ingrese la clave para visualizar el instructivo.</p>
+        <input type="password" id="claveAcceso" placeholder="Clave de acceso" autocomplete="off" />
+        <button id="btnAcceso" type="button">Ingresar</button>
+        <div id="loginError">Clave incorrecta</div>
+    </div>
+</div>
+<div class="container">
+    <h1>INSTRUCTIVO PARA EVALUADORES DE DECLARACIONES JURADAS (DDJJ)</h1>
+    <div class="subtitulo">Emergencia Agropecuaria Ley Provincial N° 11.297</div>
+    <div class="subtitulo">Decreto N° 926/26: Excesos Hídricos e Inundaciones – Nuevo evento <br> (no relacionado con decretos anteriores)</div>
+    <!-- ================= SECCION 1 ================= -->
+    <h2>1. ABREVIATURAS UTILIZADAS</h2>
+    <table>
+        <thead>
+            <tr><th>Abreviatura</th><th>Significado</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>DDJJ</td><td>Declaraciones Juradas</td></tr>
+            <tr><td>PII</td><td>Partida de Impuesto Inmobiliario</td></tr>
+            <tr><td>SEI</td><td>Sistema de Emergencia Interno (análisis de las DDJJ)</td></tr>
+            <tr><td>Trazabilidad</td><td>Planilla de Excel compartida en Drive que vincula SISAGEA con SEI y/o PROAP</td></tr>
+            <tr><td>SISAGEA</td><td>Sistema de Autogestión (productores presentan, evaluadores acceden, imprimen, cargan certificados, observan o subsanan)</td></tr>
+            <tr><td>ProAp</td><td>Sistema de Autogestión exclusivamente para apicultores (productores presentan, evaluadores acceden, imprimen, cargan certificados)</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ================= SECCION 2 ================= -->
+    <h2>2. PROTOCOLOS DE CARGA DE DATOS </h2>
+    
+    <h3>2.1. Creación de Sobres en SEI</h3>
+    <p><strong>Metodología obligatoria:</strong></p>
+    <ol>
+        <li>Elegir el decreto correspondiente.</li>
+        <li>Colocar como distrito del sobre el mismo distrito de las PII de la DDJJ relacionada.</li>
+        <li>Fecha de ingreso = fecha de creación del sobre y del análisis.</li>
+        <li>En <strong>Observaciones</strong> cargar: <em>Apellido y nombre del productor</em> (entre paréntesis el nombre del agente tal cual figura su usuario en SISAGEA).</li>
+        <li>Una vez generado el sobre, realizar <strong>imprescindiblemente</strong> el análisis administrativo de la DDJJ que contendrá.</li>
+    </ol>
+
+    <h3>2.2. Trazabilidad (Planilla Drive)</h3>
+    <ul>
+        <li>Cargar los datos <strong>a medida que se analizan</strong> las DDJJ.</li>
+        <li><strong>No acumular trámites sin actualizar la planilla</strong> (mejor seguimiento).</li>
+        <li>Usar la función <strong>"Comentarios"</strong> para casos con complicaciones.</li>
+        <li>Usar los colores de Referencia indicados en fila 1 <strong>sobre la celda en columna "G"</strong> para casos con complejos o indicar que se está aguardando resolver con el equipo.</li>
+        <li>Utilizar las columnas "K" y "M" <strong>Notas Admin / Notas Tec</strong> para dejar palabras claves referentes al análisis de las DDJJ, principalmente en Observados/Rechazados.</li>
+        <li>Cuando una DDJJ se parte: Se individualizará de forma tal que en una sola fila del trámite contenga <strong>doble dato</strong> en columnas  "DDJJ SEI" Separada por "/" [I], N° de Obs [P] y N° de Certificado [N], fecha de envio de mail [Q]. Colorear con <strong>"fucsia"</strong> la fila en cuestión, porque el productor aún tiene parte pendiente.</li>
+    </ul>
+
+    <h3>2.3. Verificación de identidad (AFIP/ARCA)</h3>
+    <p><strong>Siempre verificar</strong> que la identidad del productor/empresa coincida con la de AFIP/ARCA:</p>
+    <ul>
+        <li>Consultar en página de AFIP / CUIT Online / ANSES el CUIT del declarante para verificar que los datos consignados sean correctos.</li>
+        <li> Recordar que el SISAGEA solo verifica el LOGIN de ingreso con Arca pero no verifica los datos cargados, eso proviene de RUPP (puede contener errores involuntarios)</li>
+        <li>Si <strong>no se accede</strong> a la Constancia de Inscripción en ARCA/AFIP → <span class="rojo">OBSERVAR</span>.</li>
+        <li>Si no tiene activa la constancia, los beneficios no se impactarán correctamente.</li>
+    </ul>
+
+    <h3>2.4. Carga de datos en SEI (productores nuevos)</h3>
+    <table>
+        <thead><tr><th>Campo</th><th>Formato correcto</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+            <tr><td>CUIT</td><td>Con guiones</td><td>20-123123-0</td></tr>
+            <tr><td>Nombre y apellido o Razón Social</td><td>Sin ";" ni "," (solo espacios), evitar uso de acentuación</td><td>Juan Perez</td></tr>
+        </tbody>
+    </table>
+
+    <h3>2.5. Tenencia: debe verificarse y dejar indicado el término correcto en la DDJJ Papel </h3>
+    <table>
+        <thead><tr><th>Tipo de tenencia</th><th>Requisito</th></tr></thead>
+        <tbody>
+            <tr><td>Oferta de Arrendamiento*</td><td>Adjuntó aceptación de la oferta y/o 1° factura/pago del acuerdo</td></tr>
+            <tr><td>Cesión gratuita*</td><td>Adjuntó nota modelo completa y firmada por el productor-declarante y con el propietario legítimo</td></tr>
+            <tr><td>Propia*</td><td>Adjunta escritura pero resulta que la "Nuda Propiedad" es del hijo, y el productor tiene el "usufructo vitalicio", la tenencia correcta es Usufructo para la DDJJ</td></tr>
+        </tbody>
+    </table>
+        <div> La tenencia debe estar clara e individualizarse para que -en caso de corresponder- al momento de emitir el certificado, se visualice ágilmente la tenencia de cada PII aprobada.</div>
+        <div> *En el punto 3 se desarrollará de forma más completa un caso ejemplo y el modelo del Observado para cuando declaran éste tipo de tenencia y no adjuntan documentación<div>
+
+    <h3>2.6. Rechazos emitidos en SEI - en SISAGEA</h3>
+    <ul>
+        <li>Las DDJJ <strong>rechazadas a nivel técnico</strong>en Sisagea no hay una casilla específica para indicar éste estado o para cargar el PDF de rechazo, por lo tanto se cargará <strong>el PDF del informe oficial de Rechazo</strong> obtenido en SEI en la casilla de Sisagea en la que se debería subir el Certificado.</li>
+        <li>El Informe de Rechazo emitido en SEI se debe enviar por mail, utilizando el cuerpo de mail modelo para ello.</li>
+        <li>Así queda como <strong>"cerrada evaluada"</strong> en el buzón de SISAGEA y el productor correctamente notificado.</li>
+    </ul>
+
+    <h3>2.7. Identificación de DDJJ impresas</h3>
+    <p>En el margen de cada DDJJ colocar obligatoriamente:</p>
+    <ul>
+        <li>N° de trámite de SISAGEA</li>
+        <li>N° de Sobre</li>
+        <li>N° DDJJ del SEI</li>
+        <li>Resultado de la evaluación:
+            <ul><li>Si es <strong>observado</strong>: N° de Obs.</li><li>Si es <strong>aprobado</strong>: N° de Certificado.</li><li> Si fue desdoblada y un trámite tiene dos DDJJ del SEI, anotar el doble resultado manteniendo concordancia líneal entre los datos</li></ul>
+        </li>
+    </ul>
+    <div class="advertencia">⚠️ Respetar espacios estandarizados (ver imagen de referencia).</div>
+ <!-- Inserte la imagen relacionada con 2.7 aquí -->
+    <figure class="imagen">
+        <img src="img-identificacion_ddjj.png" alt="Ejemplo de identificación de DDJJ en el margen" />       
+        <figcaption> Figura: Ejemplo de ubicación de N° trámite, N° de Sobre y N° DDJJ en el margen.</figcaption>
+    </figure>
+
+    <h3>2.8. Creación de Sobres por gestión a través de Expediente / EE (Timbó)</h3>
+    <p>En el campo <strong>"Observación"</strong> del SEI, respetar el formato:</p>
+    <div class="cita">[Productor] + "Expte N°" / "EE-" + [agentes intervinientes] + [palabras clave del asunto]</div>
+    <div> <strong>Ejemplo:</strong> Decreto N° 2476/22, Sobre N° 15153: RUSCONI R. Y RUSCONI C. SH (LM, CG-EXPTE 00701-0145893-2 SE EMITEN COMO NUEVAS LAS PII C/ERROR) </div>
+
+    <h3>2.9. Subsanación en SISAGEA</h3>
+    <p>Al hacer clic en <strong>"subsanar"</strong>, en el campo <strong>motivo</strong> colocar:</p>
+    <div class="cita">"OBS [N°] DTO 926/26 INFORME ENVIADO POR MAIL. AGUARDAMOS RESPUESTA LO ANTES POSIBLE."</div>
+    <p>Donde [N°] es el número de observación otorgado por SEI</p>
+    <p>Es <span class="badge">IMPORTANTE</span> enviar inmediatamente el Informe de Observados correspondiente a ésta DDJJ vía mail para que el productor sea notificado y tenga el detalle de lo que debe cumplimentar.</p>
+    <p> "Subsanar": aplicar dicho estado se vincula al "Observado" del SEI, aplicar ésta función en Sisagea implica que la DDJJ queda "abierta" o "editable" regresando a manos del productor, por tanto es vital que en su nueva revisión se chequeé que la/s modificación/es se hayan efectuado unicamente respondiendo a la observación, un agregado o modificación que hayan efectuado por su cuenta, deberá evaluarse minuciosamente si corresponde o no. (Ejemplo: carga nuevos cultivos o nuevas PII y el plazo de presentación para DDJJ nuevas feneció: no correspondería tomarlo como válido, consultar cada situación)</p>
+
+    <h3>2.10. PARTICIÓN de DDJJ <span class="badge">IMPORTANTE</span></h3>
+    <p><strong>Procedimiento cuando una DDJJ tiene varias partidas con resultados distintos:</strong></p>
+    <p> <em>Siempre consultar si en el decreto en curso se ejecuta la partición como norma, se evitará dejándolo solo para casos puntuales, o si directamente no se realizará.<em> </em></p>
+    <table>
+        <thead><tr><th>Situación</th><th>Acción</th></tr></thead>
+        <tbody><tr><td>Partidas aprobadas + partidas para observar</td><td><strong>PARTIR</strong> la DDJJ</td></tr></tbody>
+    </table>
+    <p><strong>Resultado:</strong> <strong>1 DDJJ-Trámite de SISAGEA</strong> se vincula a <strong>2 DDJJ del SEI</strong>.</p>
+    <p><strong>En SEI:</strong></p>
+    <ul><li>Una DDJJ → Informe de observación (detallar N° de PII observadas)</li><li>Otra DDJJ → Certificado por PII aprobadas</li></ul>
+    <p><strong>En SISAGEA:</strong></p>
+    <ol><li>Subir el Certificado</li><li>Apretar botón <strong>"subsanar"</strong> (para dar lugar a cumplimentar la observación)</li><li>Enviar la observación por mail</li></ol>
+
+    <h3>2.11. Contratos</h3>
+    <ul><li>Deben contener el período de afectación del evento. Para el Decreto N° 926/26 quedó establecido el período: <strong>Enero a Abril 2026</strong>.</li><li>Si es preciso, solicitar contrato previo o posterior según corresponda.</li></ul>
+    <ul><li>Actualmente dentro del contrato se está verificando que el declarante coincida con el arrendatario, comodatorio, tomador entre otros; no se verifica al momento que el titular legal de la/s PII en cuestión sean los arrendadores/comodantes/dadores.</li></ul>
+    
+    <h3>2.12. RUPP (Registro Único de Productores Primarios)</h3>
+    <p><strong>Problemas con RUPP:</strong></p>
+    <ul><li>Revisar con <strong>Lucila M / Nicolas F</strong> solo para verificar si es solucionable o no con nuestras herramientas.</li><li>Si el problema es bien específico a dicho registro, se deberá redirigir al productor al responsables indicado: en caso de agricultura dirigir la consulta al Ing. Echagüe internos: 34138/34197/34103 o si es un caso referido a ganadería, deberán indicar que se dirijan a la Vet. Baldi interno: 34195.</li></ul>
+    <p><strong>Requisito para el Decreto N° 926/26:</strong></p>
+    <ul><li>Debe contar con la <strong>última actualización (Octubre 2025)</strong> en el/los RUPP vinculados al distrito de la DDJJ en análisis.</li><li>Idealmente debería actualizar todos, pero se exige mínimo esto.</li></ul>
+
+    <h3>2.13. Casos complejos en SISAGEA/PROAP</h3>
+    <table>
+        <thead><tr><th>Problema</th><th>Procedimiento</th></tr></thead>
+        <tbody>
+            <tr><td>Productor no puede presentar DDJJ / problema de acceso o permisos AFIP</td><td>En primer lugar verificar que haya adherido el servicio correctamente en Arca, como asi también verificar que posea un RUPP activo para el distrito de interés. En caso de que eso esté cubierto solicitar asistencia a Lucila M para indagar y brindar asistencia al productor/a, dar seguimiento al caso hasta dar respuesta eficiente.</td></tr>
+            <tr><td>Problema al cargar PII</td><td>1° Consultar N° de PII al productor, 2° Corroborar en Tabla Catastral que corresponda a un Departamento y Distrito incluídos en el decreto actual, 3° Consultar en SIGIT si está Activa o Inactiva. 4° Habiendo descartado inconvenientes, si no se resuelve el problema solicitar asistencia a Lucila M y determinar cómo avanzar para dar solución al productor/a.</td></tr>
+            <tr><td>PII <strong>Activa</strong></td><td>No debería haber problema al momento de cargarla (verificar distrito correcto y RUPP del declarante en ese distrito), si cumple con éstos requisitos y el problema persiste para la carga, solicitar asistencia, por ejemplo: puede tratarse de una PII nueva que surgió de una reciente subdivisión que no se ha incluído en la DB del Sisagea / SEI.</td></tr>
+            <tr><td>PII <strong>Inactiva</strong></td><td>Probablemente tenga nueva numeración, indicar al productor/a que indague respecto a la nueva numeración. Aún no poseemos herramuienta interna para verificar qué partidas nuevas surgen a partir de una partida anulada. En caso de ser necesario, solicitar asistencia mediante el grupo.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ================= SECCION 3 - CASOS ================= -->
+    <h2>3. ANÁLISIS ADMINISTRATIVO LEGAL: CASOS ESPECÍFICOS, CON EJEMPLOS Y MODELOS DE OBSERVACIÓN</h2>
+    
+    <h3> Modelo para el cuerpo de mail que se debe enviar al productor para notificarle la observación:</h3>
+    <p><em>Asunto:</em>Emergencia Agropecuaria - Informe de Observado N° xx <strong> reemplazar en cada envío el N° del informe según corresponda al asignado por el SEI</strong></p>
+    <p><em>Cuerpo del mail:</em>Estimado/a:
+
+Buenos días. Se adjunta el informe de observaciones correspondiente a la
+Declaración Jurada Nº (sisagea)—-–trámite —-(sisagea) - Dto 926/26.
+Las observaciones sólo podrán ser subsanadas (corregidas) iniciando
+sesión en el sistema en el cual realizó el trámite de autogestión, se sugiere ver tutorial disponible.
+https://www.santafe.gov.ar/emergencia-agro/
+Asimismo, y a los efectos de concluir el trámite con la mayor brevedad
+posible, se sugiere subsanar/completar la Declaración Jurada dentro de los cinco (5) días
+posteriores al envío del presente e-mail.
+Para consultas del trámite puede comunicarse a los teléfonos 4505300
+internos 34198-34134. De esta forma, podremos atender personalmente
+su consulta.
+Saludos cordiales, (nombre del agente)
+Subdirección General de Ordenamiento Territorial y Emergencia Agropecuaria
+Ministerio de Desarrollo Productivo.
+    </p><em>Recordar:</em>para enviar el PDF adjunto del Informe de Observados del SEI, debe estar nombrado se la siguiente manera:   
+Ejemplo: Observado-[N°]-926-26_[cuit del productor].pdf
+
+<p>En el Drive relacionado al decreto en curso estará disponible tanto éste modelo como los que se mencionan a continuación.</p>
+<p>
+    <h3>Caso 1a: Constancia de Inscripción de ARCA/AFIP bloqueada</h3>
+    <p>Acción: se solicita regularizar situación en Arca.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO (para SEI):</strong><br>
+        Estimado Productor [apellido y nombre / razón social]:<br>
+        Al verificar datos en ARCA (ex AFIP), aparece la siguiente leyenda: "[copiar y pegar la leyenda de la web]"<br>
+        Por favor, REGULARICE su situación lo antes posible para que, EN CASO DE CORRESPONDER, el beneficio pueda ser impactado correctamente.<br>
+        Aguardamos su pronta respuesta. Saludos cordiales.
+    </div>
+    <h3>Caso 1b: Constancia de Inscripción de ARCA/AFIP:No declara actividad o no coincide la actividad con la DDJJ</h3>
+    <p>Acción: se solicita regularizar situación en Arca.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO (para SEI):</strong><br>
+        Estimado Productor [apellido y nombre / razón social]:<br>
+        Al verificar datos en ARCA (ex AFIP), no aparece la actividad que realiza / aparece la siguiente actividad: "[copiar y pegar según la C.I.]"<br>
+        Por favor, REGULARICE su situación lo antes posible para que, EN CASO DE CORRESPONDER, el beneficio pueda ser impactado correctamente.<br>
+        La DDJJ debe ser congruente con su Constancia de Inscripción en AFIP/ARCA.<br>
+        Aguardamos su pronta respuesta. Saludos cordiales.
+    </div>
+
+    <h3>Caso 2: Titularidad plena no justificada</h3>
+    <h4>Subcaso 2.1: Declara como propia – Propietario NO figura en SCIT (Catastro)</h4>
+    <p>Acción: se solicita acreditar tenencia con documentación.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara como propia la partida Nro. [X], sin embargo, de la boleta del impuesto y de la información del SCIT surge la titularidad de un tercero. Por tal motivo, se solicita adjunte documentación que acredite el régimen de tenencia propia que declara.<br>
+        En caso de no ser propietario, debe justificar la tenencia por escrito mediante fotocopia del contrato correspondiente o autorización del dueño del campo según el caso. Los contratos deben estar firmados y sellados / firma certificada.
+    </div>
+    <h4>Subcaso 2.2: Propietario es el cónyuge</h4>
+    <p>Acción: Solicitar copia de libreta de matrimonio + conformidad del otro cónyuge.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara como propia la partida Nro. [X], sin embargo, de la boleta del impuesto y de la información del SCIT surge la titularidad de un tercero que en su caso ha indicado que es su cónyuge, motivo por el cual se solicita adjunte escaneo de la libreta de matrimonio y una nota en la cual su cónyuge exprese la conformidad para que ud. solicite el certificado de emergencia/desastre agropecuario.<br>       
+    </div>
+    <h4>Subcaso 2.3: Usufructo</h4>
+    <p>Acción: Solicitar escritura donde conste que la propiedad es de un tercero y el usufructo está reservado al declarante.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara como propia la partida Nro. [X], sin embargo, de la boleta del impuesto y de la información del SCIT surge la titularidad de un tercero que en su caso ha indicado que es/son su/s hijos/as quienes poseen la "nuda propiedad", motivo por el cual se solicita adjunte escaneo de la escritura donde se establece el "Usufructo".<br>
+    </div>
+    <h4>Subcaso 2.4: Donaciones</h4>
+    <p>Acción: Solicitar escritura de donación (ver aceptación según caso).</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara como propia la partida Nro. [X], sin embargo, de la boleta del impuesto y de la información del SCIT surge la titularidad de un tercero que en su caso ha indicado que hay una donación de por medio, por lo cual se solicita que adjunte el escaneo de la escritura donde queda constituido dicho acto.<br>
+    </div>
+    <h4>Subcaso 2.5: Declara como propia y en condominio por la totalidad</h4>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara como propia y en condominio por la totalidad de las Has. de la Partida Inmobiliaria Nº [X]. Por tal motivo, a los efectos de acreditar la titularidad que se declara, se solicita que envíe la conformidad de todos los condóminos (una nota por cada uno), cada nota debe estar certificada o adjuntar identificación (frente y dorso de DNI) y firma de cada uno.
+    </div>
+    <h4>Subcaso 2.6: Declara Cesión gratuita</h4>
+    <p> <strong>Requisito:</strong> Si declara esta tenencia, el documento correcto para acreditarla es un contrato. </p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara el uso Partida Inmobiliaria Nº [X] bajo la tenencia "Cesión Gratuita" y para ello debe contar un contrato de arrendamiento/comodato.Por tal motivo, a los efectos de acreditar la titularidad que se declara, se solicita que envíe el escaneo de dicho documento.
+    </div>
+
+    <h4>Subcaso 2.7: Declara Ocupación gratuita</h4>
+    <p> <strong>Requisito:</strong> Es una tenencia bastante informal, se acepta cuando hay un uso de la tierra/PII que se ha dado bajo palabra y cuando entre el productor agropecuario y el propietario legal de la PII hay una buena relación. </p>
+    <p> Acción: antes de observar el trámite, analizarlo al detalle, entablar diálogo con el productor para que brinde detalles específicos de la situación legal de la tierra,  y consultar al referente legal (Elizabeth), y/o Coordinadora (Luciana K) y/o Subdirectora (Cintia S)</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara el uso Partida Inmobiliaria Nº [X] bajo la tenencia "Ocupación Gratuita" y para acreditar dicha tenencia deberá presentar una nota (se le envía modelo de la misma) en la cual deberá completar todos los datos, deberá estar firmada tanto por el productor declarante como el/los propietario/s legal/es de la Partida en donde realiza su actividad. La nota deberá tener Certificación de firmas o en su defecto adjuntar el DNI frente-dorso de ambas partes. Ante cualquier duda, comuníquese lo antes posible para brindarle asistencia para cumplimentar lo requerido.
+    </div>
+
+    <h4>Subcaso 2.8: Declara tenencia Propia pero no tiene escritura, usa el campo hace muchos años, abonando los impuestos SIN ESCRITURA (Alerta:Casos de Usucapión)</h4>
+    <p> <strong>Requisito:</strong> Es una tenencia compleja, solo se acreditará como aprobada cuando hay Resolución Favorable de unJUEZ en un Juicio de Usucapión sobre el Inmueble.</p>
+    <p> Acción: antes de observar el trámite, analizarlo al detalle, entablar diálogo con el productor para que brinde detalles específicos de la situación legal de la tierra,  y consultar al referente legal (Elizabeth), y/o Coordinadora (Luciana K) y/o Subdirectora (Cintia S)</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Se declara el uso Partida Inmobiliaria Nº [X] bajo la tenencia "Propia", en su caso, dado que nos ha expuesto su situación y para acreditar dicha tenencia deberá presentar la Resolución del Juez en la cual indica que ud. es legalmente el propietario de la/s partida/s en donde realiza su actividad agropecuaria.Ante cualquier duda, comuníquese lo antes posible para brindarle asistencia para cumplimentar lo requerido.
+    </div>
+
+    <h3>Caso 3: Presentaciones realizadas por Sociedades</h3>
+    <h4>Subcaso 3.1: Partidas a nombre de un socio</h4>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Con motivo de que se ha presentado la Sociedad [nombre] y a los efectos de justificar su participación en dicha sociedad, se requiere que envíe el Acta constitutiva correspondiente.
+    </div>
+    <h4>Subcaso 3.2: Sociedad de hecho</h4>
+    <ul><li>Si al menos un partícipe figura como propietario en SCIT → no se solicita documentación.</li><li>Si declaran como propia y en condominio → mismo procedimiento que condóminos.</li></ul>
+
+    <h3>Caso 4: Contratos vencidos</h3>
+    <p><strong>Requisito:</strong> El contrato debe abarcar el período Enero-Abril 2026, involucrando parcialmente cosecha gruesa.</p>
+    <p>Adecuar según corresponda cada caso.</p>
+    <div class="cita"> 
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        El contrato presentado no cumple con los requisitos acorde al decreto. Se encuentra fuera del plazo del evento adverso.<br>
+        A los efectos de justificar el régimen de tenencia que declara, se solicita enviar la documentación que acredite el arrendamiento. El contrato debe estar vigente y contener las formalidades correspondientes: firmado y sellado / firma certificada.<br>
+        El contrato presentado es de fecha anterior/posterior a la declaración de emergencia. En caso de tratarse de una renovación, envíe el contrato posterior.
+    </div>
+
+    <h3>Caso 5: Contratos no firmados</h3>
+    <p>Acción: Solicitar envien contrato con las formalidades mínimas.</p>
+    <p><strong>Requisito:</strong>El ideal sería que el contrato cuente con la certificación, pero como opción de flexibilidad, se acepta el contrato firmado con el sellado bancario con DNI frente y dorso de cada una de las partes.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        El contrato de arrendamiento adjuntado no cumple con las formalidades correspondientes ya que no cuenta con el sello ni contiene las firmas de las partes intervinientes.<br>
+        Se solicita presentar el mismo con firma certificada / sellado / fotocopia del DNI (frente y dorso) de las partes intervinientes.
+    </div>
+    <p><strong>Válido:</strong> fotocopia DNI frente/dorso / certificado por escribano / firma certificada / sellado bancario.</p>
+
+    <h3>Caso 6: No coincide la superficie declarada con la del contrato</h3>
+    <p><strong>Requisito:</strong>La superficie ocupada declarada debe coincidir con la superficie que se incluye en el contrato.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        El contrato de arrendamiento adjunto justifica el uso y goce de una cantidad de Has. inferior/superior a la que expone en la Declaración Jurada. Se solicita que aclare lo declarado o lo modifique.
+    </div>
+
+    <h3>Caso 7: Oferta de arrendamiento rural</h3>
+    <p><strong>Requisito:</strong>Las ofertas de arrendamiento rural deben ser presentadas con su debida aceptación.</p>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        La oferta de arrendamiento rural que se presenta no tiene validez a los efectos de la confección del certificado de Emergencia/Desastre si no puede constatarse su aceptación.<br>
+        Para que dicha oferta contractual se tenga por perfeccionada, debe adjuntarse la documentación que acredite el modo de aceptación pactado en la oferta (Ejemplo: pago del primer mes en casos de aceptación táctica, o manifestación escrita en caso de aceptación expresa).
+    </div>
+
+    <h3>Caso 8: Sucesiones (consultar con Abogada/s – no hay modelo estándar)</h3>
+    <p><strong>Guía de verificación que debe efectuarse antes de consultar:</strong></p>
+    <ul><li>¿Tiene declaratoria de herederos?</li><li>¿Hay administrador designado?</li><li>¿Hay partición hecha?</li><li>¿Hay denuncia de bienes? (la partida debe estar comprendida)</li><li>¿Hay sentencia aunque no haya inscripción?</li></ul>
+    <p>Si hay más de un heredero → solicitar conformidad de todos.</p>
+    <p><strong>Ejemplo práctico (caso Stechina):</strong> Partidas a nombre del abuelo (fallecido) → adjunta declaratoria de herederos del abuelo (heredero: el padre) → adjunta declaratoria de herederos del padre (heredero: el presentante) → se forma línea sucesoria → se emite bajo tenencia "sucesión".</p>
+    <p>*Se debe contemplar que las Sucesiones dan lugar a un amplio universo de posibilidades, por lo tanto, se solicita recabar la mayor cantidad de información para así abordar el caso y llegar a una resolución lo antes posible.</p>
+
+    <h3>Caso 9: Productor solo declara PII que ya tienen Certificado Prórroga Automática</h3>
+    <p><strong>Procedimiento:</strong> En SEI: RECHAZAR (pero NO enviar Informe al productor) → En SISAGEA: cargar el Certificado Prórroga.</p>
+    <div class="cita">
+        <strong>MODELO DE RECHAZADO:</strong><br>
+        Las partidas declaradas N° [X]; [Y]; [Z] ya cuentan con Certificado emitido por Prórroga Automática en el actual decreto a nombre del declarante. Certificado N° [W] (mismas PII, misma tenencia, misma superficie).<br>
+        Se procede a cargar nuevamente dicho certificado en SISAGEA, adjuntándolo a la DDJJ presentada en el decreto actual. Adicionalmente se envía por correo electrónico al productor e incluso vía app Whatsapp.
+    </div>
+    
+    <h3>Caso 10: Declara PII nuevas sin Certificado Pŕorroga + PII con Certificado Prórroga (misma superficie)</h3>
+    <ul><li>PARTIR el análisis en SEI.</li><li>PII ya siniestradas → RECHAZAR (No enviar Informe generado en SEI). Cargar Certificado Prórroga en SISAGEA.</li><li>PII nuevas → analizar tradicionalmente. Si corresponden, emitir Certificado nuevo y subirlo a SISAGEA en la misma DDJJ-trámite.</li></ul>
+
+     <h3>Caso 11: Declara PII nuevas + PII con Certificado Prórroga (con MAYOR superficie)</h3>
+    <ul><li>PARTIR el análisis en SEI.</li><li>PII ya siniestradas → analizar en el conjunto total.</li><li>Al emitir, considerar solo la diferencia de has que exceden el certificado (evitar rectificativa).</li><li>En SISAGEA: cargar Certificado Prórroga + Certificado nuevo por las has incorporadas.</li><li>Si hay PII nuevas sin siniestros previos → analizar y seguir procedimiento habitual, en caso de corresponder:emitir certificado para ellas y cargar en SISAGEA en la misma DDJJ-trámite.</li></ul>
+
+    <h3>Caso 12: Declara PII con Certificado Prórroga a nombre de OTRO productor</h3>
+    <ol><li>Identificar beneficiario del certificado anterior.</li><li>Buscar la DDJJ correspondiente al certificado anterior.</li><li>Relevar información histórica de la PII y de los productores intervinientes.</li><li>Consultar con Elizabeth (referente legal).</li><li>Si es preciso, Elizabeth elevará la consulta a Luciana K. y Cintia S.</li><li>Siempre comentar a Lucila M. -con el objetivo de mantener los instructivos al día para los casos más complejos- la resolución del caso.</li><li>Dejar constancia de: cómo se evaluó, por qué, y con qué autorización se dio curso al trámite.</li></ol>
+
+    <h3>Caso 13: PII anulada</h3>
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        Las partidas N° [X]; [Y]; [Z] se encuentran anuladas. Por favor verifique la situación de las Partidas de Impuesto Inmobiliario y declare las que se encuentran actualmente activas.<br>
+        Si tiene dudas sobre la situación de las partidas declaradas, diríjase a la sede más cercana de API para que le brinden mayor información.
+    </div>
+
+   <!-- ================= SECCION 4 ================= -->
+    <h2>4. ANÁLISIS TÉCNICO: ASPECTOS IMPORTANTES BASE</h2>
+
+    <h3>A: RUPP actualización</h3>
+    <p><strong>Requisito:</strong> El productor debe tener la última actualización mínima establecida (Octubre 2025) en el RUPP del distrito que se corresponde a la DDJJ.<br>
+    <p><strong>Acción:</strong> Observar.</p>
+    <div class="cita">
+        <strong>MODELO DE RECHAZADO:</strong><br>
+       Debe contar con la última actualización en el Registro Único de Productores Primarios (RUPP) que se vincule con al distrito de producción correspondiente a ésta Declaración Jurada de Daños, es un requisito a cumplimentar.
+    </div>
+
+    <h3>B: Actividades afectadas en el evento adverso que da origen al decreto actual N°926/26</h3>
+    <p><strong>Departamentos declarados:</strong> revisar qué actividad enmarca el decreto para ese departamento, Ejemplo en el Dto.926/26 paa el Departamento La Capital solamente se incluye horticultura.</p>
+    <h3>Agricultura:</h3>
+    <table>
+        <thead><tr><th>✅ Declarables</th><th>❌ Excluir</th></tr></thead>
+        <tbody><tr><td>Sorgo, Soja, Maíz, Algodón / Todos los cultivos hortícolas </td><td>Girasol, Trigo, Carinata</td></tr></tbody>
+    </table>
+    <h3>Ganadería:</h3>
+    <p>Para la actividad <strong>ganadera</strong> si bien en el decreto no se especifica, podemos mencionar ganado mayor. Consultar si en alguna DDJJ aparece alguna especie como por ejemplo conejo/gallina/pollos, etc.</p>
+
+    <h3>C: Porcentajes de daño y clasificación</h3>
+    <table>
+        <thead><tr><th>Daño</th><th>Clasificación</th></tr></thead>
+        <tbody><tr><td>50% - 79%</td><td><strong>Emergencia</strong></td></tr><tr><td>Mayor al 80%</td><td><strong>Desastre</strong></td></tr></tbody>
+    </table>
+    
+  <!-- ================= SECCION 5 ================= -->
+    <h2>5. ANÁLISIS TÉCNICO: OBSERVADOS MÁS FRECUENTES, EJEMPLOS Y MODELOS DE OBSERVACIONES.</h2>
+    
+    <h3>5.1 Productor no explota la PII (no ejerce actividad productiva)</h3>
+    <p><strong>Criterio:</strong> No puso capital a riesgo → <strong>NO CORRESPONDE BENEFICIO</strong>. Se RECHAZA la presentación/solicitud/DDJJ.</p>
+    <div class="cita">
+        <strong>MODELO DE RECHAZADO:</strong><br>
+        Respecto a la/s partida/s de impuesto inmobiliario N° [X] de [Y] has:<br>
+        Luego de la evaluación agronómica, según los datos vertidos en su declaración jurada, se ha obtenido como resultado que la misma, al no ser explotada (no ha existido un capital a riesgo), no corresponde otorgarle el Certificado de Emergencia/Desastre Agropecuario según lo establecido en la Ley N.º 11297.
+    </div>
+
+    <h3>5.2 Completó hectáreas inutilizables y no pudo completar actividad</h3>
+
+    <table>
+        <thead><tr><th>Error</th><th>Corrección</th></tr></thead>
+        <tbody>
+            <tr><td>Colocar toda la superficie como INUTILIZABLE</td><td>Colocar <strong>"0" (el número cero)</strong> en ese box y cargar las pérdidas correctamente acorde a su actividad en la página</td></tr>
+            <tr><td>Declarar actividad pero <strong>ningún cultivo</strong></td><td><span class="rojo">OBSERVAR</span></td></tr>
+        </tbody>
+    </table>
+
+    <div class="cita">
+        <strong>MODELO DE OBSERVADO:</strong><br>
+        En la carga de las hectáreas, al colocar la totalidad de las hectáreas en el campo "inutilizables", se impide realizar la declaración de las actividades a las cuales se dedica la empresa.<br><br>
+        Por favor, proceda a realizar la carga nuevamente teniendo en cuenta las siguientes indicaciones:<br>
+        En el cuadro de SUPERFICIE INUTILIZABLE POR EL EVENTO coloque "0" (el N° cero) y cargue las has en la actividad a la cual se dedican (AGRICULTURA, GANADERÍA u OTRA). Luego podrá detallar los cultivos implantados, los resultados, la composición y estado del rodeo (si es ganadero) y demás detalles.<br><br>
+        Ante cualquier duda, recuerde que en el sitio web oficial tiene disponible el tutorial con imágenes.
+    </div> 
+
+    <h3>5.3 No declara correctamente daños en Agricultura Extensiva / Horticultura</h3>
+    <table>
+        <thead><tr><th>Campo</th><th>Qué debe declarar</th></tr></thead>
+        <tbody>
+            <tr><td>Superficie total</td><td>Destinada a ese cultivo</td></tr>
+            <tr><td>Superficie afectada</td><td>Hectáreas afectadas por el evento</td></tr>
+            <tr><td>Rendimiento esperado u obtenido</td><td>En superficie afectada (si no ha cosechado: completar rendimiento estimado según afectación)</td></tr>
+            <tr><td>Rendimiento promedio</td><td>Obtenido en superficie total luego del evento</td></tr>
+        </tbody>
+    </table>
+    
+    <h3>5.4 No declara correctamente daños en Planteo Forrajero (Ganadería)</h3>
+    <ul><li>Superficie pastizal afectada</li><li>Superficie pastura implantada afectada</li><li>Composición de rodeo</li></ul>
+    <p><em>El productor deberá cargar en los "box" correspondientes información coherente respecto a la parte productiva diaria del ganado. Es requisito que cargue datos para indicar la ganancia de peso diario durante el evento adverso como así también cargar la ganancia de peso diario del ganado en situación normal. Para la actividad tambera deberá cargar lo mismo, la producción de litros de leche por animal en situación normal y la cantidad de litros de leche por animal durante el evento.</em></p>
+
+    <h3>5.5 Solicitud de Informe Técnico</h3>
+    <ul>
+        <li>Consultar con: <strong>Ing. Francia / Giacosa / Gutierrez</strong>, de ser necesario se eleverá la consulta a la Coord. Luciana K o a la Subdir. Cintia S..</li>
+        <li>Queda sujeto a evaluación integral y consenso del equipo agronómico.</li>
+        <li><strong>DEJAR CONSTANCIA EN LA DDJJ PAPEL</strong> de: decisión tomada, bajo qué criterio, fecha en que se debatió con el equipo.</li>
+    </ul>
+
+
+    <!-- ================= SECCION 6 ================= -->
+    <h2>6. CONTACTOS DE REFERENCIA</h2>
+    <table>
+        <thead><tr><th>Tema</th><th>Contactos o referentes dentro del equipo:</th></tr></thead>
+        <tbody>
+            <tr><td>RUPP</td><td>Contacto de área específica - Actividad agricola: Ing. Echagüe Internos:4138/4197/4103; Actividad ganadera: Vet. Baldi (4195)</td></tr>
+            <tr><td>Casos complejos SISAGEA/PROAP</td><td>Lucila M.</td></tr>
+            <tr><td>Modificaciones particulares en SEI</td><td>Lucila M / Nicolas F</td></tr>
+            <tr><td>Informe Técnico</td><td>Ing. Nicolas F. / Sebastián G. / Héctor G.</td></tr>
+            <tr><td>Casos legales (sucesiones, titularidad)</td><td>Abog. Elizabeth / Coord. Luciana K. / Subdir. Cintia S.</td></tr>
+        </tbody>
+    </table>
+    <p><strong>Teléfono general para productores:</strong> 0342 4505300 – interno (según oficina 34198/34134) o el teléfono directo 0342 4505301.</p>
+    <p><strong>Teléfono celular para productores:</strong> 3425390025 – celular con Whatsapp Oficina 23; 3426400192 – celular con Whatsapp Oficina 15; 3426400191 – celular para consultas por líneas de financiamiento.</p>
+
+    <!-- ================= SECCION 7 ================= -->
+    <h2>7. LISTADO DE VERIFICACIÓN (CHECKLIST para los/as evaluadores/as)</h2>
+        <h3>7.1. Para el Evaluador Administrativo-Legal:</h3>
+    <div class="checklist">
+        <ul>
+            <li>✓ Verificación de identidad: que se encuentre correctamente cargado en el SEI; en caso de ser necesario: actualizar datos (tomar como válidos los datos obtenidos mediante ARCA).</li>
+            <li>✓ Verificación de identidad AFIP/ARCA con su respectiva Constancia de inscripción activa.</li>
+            <li>✓ Verificación AFIP/ARCA verificar que la actividad en la CI se corresponda con la actividad declarada.</li>
+            <li>✓ Verificación PII: las PII declaradas efectivamente deben estar contenidas en el decreto vigente y corroborar que las mismas no estén en zona de islas.</li>
+            <li>✓ Verificación PII: las PII deben encontrarse activas para que el beneficio impacte sobre las mismas</li>
+            <li>✓ Verificación Régimen de tenencia: la tenencia declarada de las partidas debe ser concordante con SIGIT y/o Documentación adjunta a la DDJJ.</li>
+            <li>✓ Verificación PII: Solo si el Decreto incluye prórrogas, verificar si las PII declaradas ya cuentan con certificado y la situación del mismo.</li>
+        </ul>
+    </div>
+        
+        <h3>7.2. Para el Evaluador Técnico:</h3>
+    <div class="checklist">
+        <ul>
+            <li>✓ Verificar: RUPP actualizado (Octubre 2025 como mínimo).</li>
+            <li>✓ Verificar que las actividades declaradas estén incluidas en el decreto vigente.</li>
+            <li>✓ Verificación en agricultura los cultivos declarados se deben corresponder con aquellos que se desarrollan normalmente dentro del período de afectación del evento que enmarca el decreto.</li>
+            <li>✓ Verificar: en actividad agrícola calcular porcentaje de daño contemplando para cada cultivo el área sembrada comparada al área afectada, rendimiento esperado/obtenido,también la merma de calidad.</li>
+            <li>✓ Verificar: en actividad ganadera, se debe tener en cuenta el uso del suelo (en pastizales naturales contrastar sup. total con la sup. afectada y en pasturas igual), la afectación de ésta superficie; en cuanto al rodeo verificar la concordancia del tamaño del rodeo vs el tamaño del establecimiento (carga animal coherente), los efectos del eventro sobre el rodeo (ejemplo: merma de peso, estado gral. de la hacienda entre otros), también se contemplarán los traslados, ventas forzozas, suplementación y gastos sanitarios adicionales por el evento.</li>
+            <li>✓ Verificar: en actividad mixta, se deberá hacer una evaluación global entre las pérdidas declaradas tanto en agricultura como en ganadería.</li>
+        </ul>
+    </div>
+
+        <h3>7.3. Para el Operador que emita un Certificado:</h3>
+    <div class="checklist">
+        <ul>
+            <li>✓ Prestar especial atención a todo cartel que surja en el SEI y consultar al equipo antes de "grabar" el siniestro/finalizar la emisión.</li>
+            <li>✓ Una vez que se haya emitido el Certificado, antes de subirlo a SISAGEA/enviarlo al productor por mail/Whapp, <strong>POR FAVOR CONTROLAR QUE TODOS LOS DATOS SEAN CORRECTOS</strong>, esto incluye verificar: PII-tenencia-superficie-N° de decreto y beneficios.</li>
+        </ul>
+    </div>
+
+        <h3>7.4. ¿DUDAS o CONSULTAS?</h3>
+    <div class="checklist">
+        <ul>
+            <li>✓  Siempre consultar, cada solución de casos se compartirá a todo el equipo, es importante internamente manejar los mismos criterios, unificarlos y colaborar.</li>
+        </ul>
+    </div>      
+        <h3>GRACIAS</h3>
+</div>
+<script>
+(function () {
+    const CLAVE_CORRECTA = "Emergencia926";
+
+    function mostrarContenido() {
+        document.body.classList.remove("bloqueado");
+        const overlay = document.getElementById("loginOverlay");
+        if (overlay) overlay.style.display = "none";
+    }
+
+    function validarClave() {
+        const input = document.getElementById("claveAcceso");
+        const error = document.getElementById("loginError");
+        const claveIngresada = input ? input.value.trim() : "";
+
+        if (claveIngresada === CLAVE_CORRECTA) {
+            sessionStorage.setItem("accesoInstructivo", "ok");
+            mostrarContenido();
+        } else {
+            if (error) error.style.display = "block";
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+        }
+    }
+
+    window.validarClave = validarClave;
+
+    document.addEventListener("DOMContentLoaded", function () {
+        if (sessionStorage.getItem("accesoInstructivo") === "ok") {
+            mostrarContenido();
+            return;
+        }
+
+        const boton = document.getElementById("btnAcceso");
+        const input = document.getElementById("claveAcceso");
+
+        if (boton) boton.addEventListener("click", validarClave);
+        if (input) {
+            input.focus();
+            input.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") validarClave();
+            });
+        }
+    });
+})();
+</script>
+</body>
+</html>
